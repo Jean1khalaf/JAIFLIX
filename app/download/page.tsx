@@ -1,7 +1,7 @@
 import Link from "next/link";
 import PwaInstallButton from "@/components/PwaInstallButton";
 
-const androidTvApk = "https://github.com/Jean1khalaf/JAIFLIX/releases/latest/download/JAIFLIX-universal.apk";
+const androidTvApk = "/api/download/apk";
 
 export default function DownloadPage() {
   return <main className="downloadPage container">
@@ -34,7 +34,7 @@ export default function DownloadPage() {
       </ol>
       <p className="downloadSafety">Chrome controls the final PWA installation confirmation. If Chrome does not offer installation, use its menu and look for “Install app” or “Add to Home screen”.</p>
     </section>
-    <p className="downloadFoot">The Android TV APK is distributed through JAIFLIX GitHub Releases. Video playback requires an internet connection.</p>
+    <p className="downloadFoot">The Android TV APK is hosted on JAIFLIX secure file storage. Video playback requires an internet connection.</p>
     <PwaInstallButton />
   </main>;
 }
