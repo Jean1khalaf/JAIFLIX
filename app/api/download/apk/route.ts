@@ -4,16 +4,29 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const APK_PATHNAME = "JAIFLIX-universal.apk";
+const ROOT_APK_PATHNAME = "JAIFLIX-universal.apk";
+const UPLOADED_FOLDER = "JAIFLIX-universal.apk/";
 
 export async function GET() {
   try {
-    const { blobs } = await list({ prefix: APK_PATHNAME, limit: 10 });
-    const apk = blobs.find((blob) => blob.pathname === APK_PATHNAME);
+    const { blobs } = await list({ prefix: ROOT_APK_PATHNAME, limit: 50 });
+
+    const rootApk = blobs.find(
+      (blob) => blob.pathname === ROOT_APK_PATHNAME,
+    );
+
+    // Use the signed debug APK from the uploaded workflow artifact folder.
+    // The universal-unsigned APK is not suitable for installation.
+    const nestedDebugApk = blobs.find(
+      (blob) =>
+        blob.pathname === `${UPLOADED_FOLDER}JAIFLIX-debug.apk`,
+    );
+
+    const apk = rootApk ?? nestedDebugApk;
 
     if (!apk) {
       return new NextResponse(
-        "The JAIFLIX Android APK has not been uploaded to Vercel Blob yet. Upload a public file named JAIFLIX-universal.apk to the jaiflix-apk-downloads store, then try again.",
+        "JAIFLIX could not find an installable APK. Upload JAIFLIX-universal.apk to the root of the jaiflix-apk-downloads Blob store, or keep JAIFLIX-debug.apk inside the JAIFLIX-universal.apk folder. Do not use JAIFLIX-universal-unsigned.apk; it is not signed for installation.",
         {
           status: 404,
           headers: {
